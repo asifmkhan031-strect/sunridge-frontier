@@ -1,0 +1,76 @@
+{
+  "schema": [
+    {
+      "name": "playerSpeed",
+      "type": "number",
+      "label": "Walk Speed",
+      "default": 6.4,
+      "min": 3,
+      "max": 12,
+      "step": 0.2
+    },
+    {
+      "name": "jumpVelocity",
+      "type": "number",
+      "label": "Jump Strength",
+      "default": 8.6,
+      "min": 5,
+      "max": 14,
+      "step": 0.2
+    },
+    {
+      "name": "reachDistance",
+      "type": "number",
+      "label": "Excavate Reach",
+      "default": 7.0,
+      "min": 4,
+      "max": 12,
+      "step": 0.5
+    },
+    {
+      "name": "maxHealth",
+      "type": "number",
+      "label": "Max Integrity",
+      "default": 100,
+      "min": 50,
+      "max": 200,
+      "step": 10
+    },
+    {
+      "name": "dayCycleSeconds",
+      "type": "number",
+      "label": "Day-Dusk Cycle (s)",
+      "default": 95,
+      "min": 40,
+      "max": 180,
+      "step": 5
+    },
+    {
+      "name": "enemyAggroMultiplier",
+      "type": "number",
+      "label": "Enemy Threat Scale",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.8,
+      "step": 0.1
+    },
+    {
+      "name": "defaultMusicVolume",
+      "type": "number",
+      "label": "Default Music Volume",
+      "default": 0.16,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    }
+  ],
+  "values": {
+    "playerSpeed": 6.4,
+    "jumpVelocity": 8.6,
+    "reachDistance": 7.0,
+    "maxHealth": 100,
+    "dayCycleSeconds": 95,
+    "enemyAggroMultiplier": 1.0,
+    "defaultMusicVolume": 0.16
+  }
+}
