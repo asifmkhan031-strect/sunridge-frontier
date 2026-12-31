@@ -306,7 +306,8 @@ function FrontierScene({
   onHudUpdate,
   bridgeRef,
 }: SceneProps) {
-  const {camera, scene, size} = useThree();
+  const {camera, scene, size, gl} = useThree();
+
   const sectorIdx = Math.max(0, Math.min(TOTAL_LEVELS - 1, (Number(gameState.level) || 1) - 1));
   const sector = SECTORS[sectorIdx];
 
@@ -332,10 +333,36 @@ function FrontierScene({
   const geometries = useMemo(() => {
     Object.values(geosRef.current).forEach((g) => g.dispose());
     const built = buildVoxelGeometries(world);
+    const report = Object.entries(built).map(([id, geo]) => ({
+      id,
+      vertices: geo.attributes.position?.count ?? 0,
+      indices: geo.index?.count ?? 0,
+    }));
+    console.log("SUNRIDGE WORLD GEOMETRY:", JSON.stringify(report));
+    console.log("SUNRIDGE CANVAS SIZE:", size.width, size.height);
     geosRef.current = built;
     return built;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [world, meshVersion]);
+  useEffect(() => {
+    const panel = document.createElement("div");
+    panel.id = "sunridge-debug-panel";
+    panel.style.cssText = "position:fixed;top:8px;left:8px;z-index:99999;background:#111;color:#0f0;padding:10px;font:12px monospace;max-width:95%;white-space:pre-wrap;pointer-events:none;";
+    const rows = Object.entries(geometries).map(([id, geo]) =>
+      "Block " + id + ": vertices=" + (geo.attributes.position?.count ?? 0) + ", indices=" + (geo.index?.count ?? 0)
+    );
+    let renderer = "unknown";
+    try {
+      const ctx = gl.getContext();
+      renderer = gl.getContext().getParameter(ctx.RENDERER);
+    } catch (e) {
+      renderer = String(e);
+    }
+    panel.textContent = "SUNRIDGE DEBUG\\nCanvas: " + size.width + " x " + size.height + "\\nRenderer: " + renderer + "\\n" + rows.join("\\n");
+    document.body.appendChild(panel);
+    return () => panel.remove();
+  }, [geometries, size.width, size.height, gl]);
+
 
   useEffect(() => {
     return () => {
@@ -844,7 +871,6 @@ function FrontierScene({
     button: number;
   }>({active: false, pointerId: null, lastX: 0, lastY: 0, totalMove: 0, button: 0});
 
-  const {gl} = useThree();
   useEffect(() => {
     const dom = gl.domElement;
     const onPointerDown = (e: PointerEvent) => {
