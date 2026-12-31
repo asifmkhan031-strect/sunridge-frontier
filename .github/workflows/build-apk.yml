@@ -34,7 +34,7 @@ jobs:
         run: yes | sdkmanager --licenses
 
       - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-37" "platform-tools"
+        run: sdkmanager "platforms;android-37.0" "platform-tools"
 
       - name: Install dependencies
         run: npm install
