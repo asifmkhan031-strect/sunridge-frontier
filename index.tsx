@@ -36,6 +36,13 @@ function ensureSafePointerLockPatch(): void {
 
 ensureSafePointerLockPatch();
 
+const testCanvas = document.createElement('canvas');
+const testGL = testCanvas.getContext('webgl2');
+console.log('SUNRIDGE WEBGL2 TEST:', testGL ? 'SUPPORTED' : 'NOT SUPPORTED');
+if (testGL) console.log('SUNRIDGE WEBGL2 RENDERER:', testGL.getParameter(testGL.RENDERER));
+alert('SUNRIDGE WEBGL2: ' + (testGL ? 'SUPPORTED' : 'NOT SUPPORTED'));
+
+
 const rootElement = document.getElementById('root');
 if (!rootElement) {
   throw new Error('Root element not found');
