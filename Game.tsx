@@ -1650,6 +1650,12 @@ function FrontierScene({
       {/* Atmospheric Horizon Cylinder */}
       <HazeWall colorRef={fogColorRef} />
 
+      {/* Temporary render diagnostic: bright cube directly ahead of player spawn. */}
+      <mesh position={[0.5, 6.5, 6.5]} frustumCulled={false}>
+        <boxGeometry args={[2, 2, 2]} />
+        <meshBasicMaterial color="#ff00ff" side={THREE.DoubleSide} />
+      </mesh>
+
       {/* Face-Culled Voxel World Meshes (one draw call per block material!) */}
       <group>
         {Object.entries(geometries).map(([idStr, geo]) => {
