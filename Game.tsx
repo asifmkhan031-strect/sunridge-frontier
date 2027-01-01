@@ -1868,19 +1868,8 @@ export function Game({
   const createGlRenderer = useCallback(
     (defaultProps: Record<string, unknown>) => {
       try {
-        const context =
-          !defaultProps.context &&
-          defaultProps.canvas instanceof HTMLCanvasElement
-            ? (defaultProps.canvas.getContext('webgl2', {
-                alpha: false,
-                antialias: false,
-                powerPreference: 'high-performance',
-                preserveDrawingBuffer: false,
-              }) ?? undefined)
-            : undefined;
         const renderer = new THREE.WebGLRenderer({
           ...defaultProps,
-          ...(context ? {context} : {}),
           alpha: false,
           antialias: false,
           powerPreference: 'high-performance',
