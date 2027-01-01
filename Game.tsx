@@ -154,6 +154,32 @@ interface DebrisParticle {
   color: string;
 }
 
+/** A camera-locked unlit cube used to prove whether the active camera can render geometry. */
+function CameraRenderProbe() {
+  const {camera} = useThree();
+  const probeRef = useRef<THREE.Group>(null);
+  useFrame(() => {
+    const probe = probeRef.current;
+    if (!probe) return;
+    probe.position.copy(camera.position);
+    probe.quaternion.copy(camera.quaternion);
+  });
+  return (
+    <group ref={probeRef} renderOrder={999}>
+      <mesh position={[0, 0, -3]} frustumCulled={false} renderOrder={999}>
+        <boxGeometry args={[0.8, 0.8, 0.8]} />
+        <meshBasicMaterial
+          color="#ff00ff"
+          side={THREE.DoubleSide}
+          depthTest={false}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+    </group>
+  );
+}
+
 /** Atmospheric gradient haze cylinder dissolving outer canyon edges into fog. */
 function HazeWall({colorRef}: {colorRef: MutableRefObject<THREE.Color>}) {
   const matRef = useRef<THREE.MeshBasicMaterial>(null);
@@ -1650,11 +1676,8 @@ function FrontierScene({
       {/* Atmospheric Horizon Cylinder */}
       <HazeWall colorRef={fogColorRef} />
 
-      {/* Temporary render diagnostic: bright cube directly ahead of player spawn. */}
-      <mesh position={[0.5, 6.5, 6.5]} frustumCulled={false}>
-        <boxGeometry args={[2, 2, 2]} />
-        <meshBasicMaterial color="#ff00ff" side={THREE.DoubleSide} />
-      </mesh>
+      {/* Camera-locked render probe: visible in both START orbit and PLAYING views. */}
+      <CameraRenderProbe />
 
       {/* Face-Culled Voxel World Meshes (one draw call per block material!) */}
       <group>
