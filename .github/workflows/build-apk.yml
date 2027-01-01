@@ -75,6 +75,7 @@ jobs:
           arch: x86_64
           profile: pixel_2
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          env: ANDROID_I_WANT_MY_TCG=yes
           script: |
             adb install apk/app-debug.apk
             adb shell am force-stop com.sunridge.frontier
