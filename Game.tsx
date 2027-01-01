@@ -613,6 +613,11 @@ function FrontierScene({
   // Deposit Sunstone into Summit Beacon
   const tryDepositBeacon = useCallback(() => {
     const st = statsRef.current;
+    const panel = document.getElementById("sunridge-debug-panel");
+    if (panel) {
+      const info = gl.info.render;
+      panel.textContent = "SUNRIDGE LIVE DEBUG\nDraw calls: " + info.calls + "\nTriangles: " + info.triangles + "\nCamera: " + camera.position.toArray().map(v => v.toFixed(1)).join(", ") + "\nStatus: " + gameStateRef.current.status;
+    }
     if (st.beaconIgnited) return false;
     const sunstoneIdx = SATCHEL_SLOTS.findIndex((s) => s.blockId === BLOCK.SUNSTONE);
     if (sunstoneIdx < 0 || st.inventory[sunstoneIdx] <= 0) return false;
