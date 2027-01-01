@@ -1930,12 +1930,10 @@ export function Game({
       {webGlAvailable ? (
         <CanvasErrorBoundary>
           <Canvas
+            // Keep rendering active in Android WebView; visibility events can be
+            // unreliable there and a false "hidden" state freezes the entire 3D scene.
             frameloop={
-              !isPageVisible
-                ? 'never'
-                : isPaused && !isHeadlessRenderThrottled
-                  ? 'demand'
-                  : 'always'
+              isPaused && !isHeadlessRenderThrottled ? 'demand' : 'always'
             }
             shadows
             dpr={[1, 1.25]}
