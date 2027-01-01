@@ -117,6 +117,8 @@ jobs:
             if magenta < 20:
                 raise SystemExit("3D render probe is not visible in emulator screenshot")
             PY
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
 
       - name: Upload emulator screenshot and diagnostics
         if: always()
