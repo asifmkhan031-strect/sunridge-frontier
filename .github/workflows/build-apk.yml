@@ -83,6 +83,10 @@ jobs:
             adb shell am force-stop com.sunridge.frontier
             adb shell am start -n com.sunridge.frontier/.MainActivity
             sleep 30
+            # Capture native, WebView, Chromium and JavaScript errors for diagnosis.
+            adb logcat -d -v threadtime > sunridge-logcat.txt
+            adb shell dumpsys activity activities > sunridge-activities.txt
+            adb shell dumpsys webviewupdate > sunridge-webview.txt || true
             # Fallback tap at the emulator's known immersive-confirmation button center.
             adb shell input tap 859 527 || true
             sleep 5
@@ -101,4 +105,7 @@ jobs:
           path: |
             sunridge-screen.png
             window.xml
+            sunridge-logcat.txt
+            sunridge-activities.txt
+            sunridge-webview.txt
           if-no-files-found: warn
