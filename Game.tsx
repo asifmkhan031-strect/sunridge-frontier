@@ -1660,10 +1660,19 @@ function FrontierScene({
             <mesh
               key={id}
               geometry={geo}
-              material={mat}
               castShadow={id !== BLOCK.WATER}
               receiveShadow={id !== BLOCK.WATER}
-            />
+            >
+              {/* Use an unlit, double-sided material for reliable WebGL rendering on mobile GPUs. */}
+              <meshBasicMaterial
+                map={mat.map}
+                vertexColors
+                side={THREE.DoubleSide}
+                transparent={id === BLOCK.WATER}
+                opacity={id === BLOCK.WATER ? 0.72 : 1}
+                depthWrite={id !== BLOCK.WATER}
+              />
+            </mesh>
           );
         })}
       </group>
