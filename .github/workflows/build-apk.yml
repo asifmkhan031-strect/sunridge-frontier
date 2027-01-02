@@ -70,6 +70,9 @@ jobs:
           name: Sunridge-Frontier-APK
           path: apk
 
+      - name: Confirm current diagnostic workflow revision
+        run: echo "DIAGNOSTIC_WORKFLOW_REVISION=2027-01-02-webview-logs"
+
       - name: Boot Android 9 emulator and inspect game screen
         uses: reactivecircus/android-emulator-runner@v2
         with:
