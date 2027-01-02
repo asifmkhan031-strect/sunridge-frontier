@@ -9,6 +9,9 @@ export default defineConfig({
     port: 5173
   },
   build: {
+    // Android 9 ships WebView 66; transpile modern syntax (including optional chaining) for it.
+    target: 'chrome66',
+    cssTarget: 'chrome66',
     outDir: 'dist',
     emptyOutDir: true
   }
