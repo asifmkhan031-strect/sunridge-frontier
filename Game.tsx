@@ -1896,6 +1896,7 @@ export function Game({
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useInput(containerRef, {enabled: true, externalInputRef});
   const [webGlAvailable, setWebGlAvailable] = useState(canCreateWebGLContext);
+  const [renderDiagnostic, setRenderDiagnostic] = useState('Game mounted; checking WebGL2…');
   const isPageVisible = usePageVisibility();
   const pgWindow =
     typeof window !== 'undefined' ? (window as PlaygroundWindow) : undefined;
@@ -1915,9 +1916,12 @@ export function Game({
         });
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.05;
+        setRenderDiagnostic('WebGL renderer created: ' + (renderer.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1'));
+        console.log('SUNRIDGE DIAGNOSTIC: renderer created', renderer.capabilities.isWebGL2);
         return renderer;
       } catch (err) {
-        console.error(err);
+        console.error('SUNRIDGE DIAGNOSTIC: renderer creation failed', err);
+        setRenderDiagnostic('WebGL renderer FAILED: ' + String(err));
         setWebGlAvailable(false);
         return new Promise<never>(() => {});
       }
@@ -1927,6 +1931,7 @@ export function Game({
 
   return (
     <div ref={containerRef} className="w-full h-full canvas-wrapper">
+      <div id="sunridge-render-diagnostic" style={{position:"fixed",top:8,left:8,zIndex:999999,background:"#111",color:"#fff",padding:"8px 10px",fontSize:12,fontFamily:"monospace",maxWidth:"95%",pointerEvents:"none"}}>{renderDiagnostic}</div>
       {webGlAvailable ? (
         <CanvasErrorBoundary>
           <Canvas
@@ -1938,7 +1943,11 @@ export function Game({
             shadows
             dpr={[1, 1.25]}
             camera={STATIC_CAMERA_CFG}
-            gl={createGlRenderer}>
+            gl={createGlRenderer}
+            onCreated={({gl, size}) => {
+              setRenderDiagnostic('Canvas created: ' + (gl.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1') + ' · ' + size.width + '×' + size.height);
+              console.log('SUNRIDGE DIAGNOSTIC: R3F canvas created', size.width, size.height);
+            }}>
             <Suspense fallback={null}>
               <Physics
                 gravity={[0, getConfig('gravity'), 0]}
