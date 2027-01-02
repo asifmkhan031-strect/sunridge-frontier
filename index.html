@@ -9,6 +9,13 @@
 </head>
 <body>
   <div id="root"></div>
+  <script>
+    // Android 9 WebView 66 does not provide globalThis.
+    // Define it before loading the bundled game modules.
+    if (typeof globalThis === 'undefined') {
+      window.globalThis = window;
+    }
+  </script>
   <script type="module" src="/index.tsx"></script>
 </body>
 </html>
